@@ -1,0 +1,16 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: novae-dev
+  namespace: argocd
+spec:
+  project: novae
+
+  source:
+    repoURL: https://github.com/MANOROLAHY/novae-ecommerce.git
+    targetRevision: main
+    path: k8s/overlays/dev
+
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: novae-dev
