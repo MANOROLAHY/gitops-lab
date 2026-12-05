@@ -1,0 +1,18 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: platform
+  namespace: argocd
+spec:
+  description: "Projet GitOps pour les composants de la plateforme"
+
+  sourceRepos:
+    - https://github.com/MANOROLAHY/gitops-lab.git
+
+  destinations:
+    - namespace: argocd
+      server: https://kubernetes.default.svc
+
+  namespaceResourceWhitelist:
+    - group: ""
+      kind: ConfigMap
