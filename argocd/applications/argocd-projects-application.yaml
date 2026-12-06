@@ -1,0 +1,21 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: argocd-projects
+  namespace: argocd
+spec:
+  project: platform
+
+  source:
+    repoURL: https://github.com/MANOROLAHY/gitops-lab.git
+    targetRevision: main
+    path: argocd/projects
+
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: argocd
+
+  syncPolicy:
+    syncOptions:
+      - Prune=false
+      - Delete=false
